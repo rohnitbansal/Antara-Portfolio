@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dressfolk Creative — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1b120f;
+  --wine:#4a1626;
+  --wine-deep:#33101c;
+  --gold:#c6a15b;
+  --gold-soft:#e4cf9d;
+  --teal:#24443f;
+  --ivory:#f1e7d3;
+  --ivory-dim:#e7dabf;
+  --rose:#a8586a;
+  --line:rgba(198,161,91,0.35);
+  --serif:'Cormorant Garamond', 'Times New Roman', serif;
+  --sans:'Jost', 'Helvetica Neue', Arial, sans-serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--ivory);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--gold); color:var(--wine-deep);}
+
+a{color:inherit;}
+
+/* ---------- utility ---------- */
+.wrap{max-width:1240px; margin:0 auto; padding:0 6vw;}
+.eyebrow{
+  font-family:var(--sans);
+  text-transform:uppercase;
+  letter-spacing:0.22em;
+  font-size:12px;
+  font-weight:500;
+  color:var(--gold);
+}
+.eyebrow.on-light{color:var(--wine);}
+.divider{
+  display:flex; align-items:center; justify-content:center;
+  gap:14px; margin:0 auto; width:100%;
+  color:var(--gold);
+}
+.divider svg{flex-shrink:0;}
+.divider .rule{height:1px; flex:1; background:linear-gradient(90deg, transparent, var(--line), transparent);}
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky; top:0; z-index:40;
+  background:rgba(27,18,15,0.92);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid rgba(198,161,91,0.18);
+}
+.nav .wrap{
+  display:flex; align-items:center; justify-content:space-between;
+  height:64px;
+}
+.nav .brand{
+  font-family:var(--serif); font-style:italic; font-weight:600;
+  font-size:22px; color:var(--ivory); letter-spacing:0.01em;
+}
+.nav .links{display:flex; gap:32px;}
+.nav .links a{
+  font-size:12px; text-transform:uppercase; letter-spacing:0.16em;
+  color:var(--gold-soft); text-decoration:none; opacity:0.8;
+  transition:opacity .2s ease;
+}
+.nav .links a:hover{opacity:1;}
+.nav .toggle{display:none;}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;
+  background:
+    radial-gradient(ellipse 900px 500px at 85% -10%, rgba(198,161,91,0.16), transparent 60%),
+    linear-gradient(180deg, var(--ink) 0%, var(--wine-deep) 60%, var(--wine) 100%);
+  color:var(--ivory);
+  padding:96px 0 64px;
+  overflow:hidden;
+}
+.hero .motif{
+  position:absolute; top:-60px; right:-60px; width:420px; height:420px;
+  opacity:0.14; pointer-events:none;
+}
+.hero-grid{
+  display:grid; grid-template-columns:1.15fr 0.85fr; gap:64px; align-items:center;
+  position:relative; z-index:2;
+}
+.hero h1{
+  font-family:var(--serif);
+  font-weight:500;
+  font-size:clamp(42px, 5.4vw, 74px);
+  line-height:1.04;
+  margin:22px 0 20px;
+  letter-spacing:0.001em;
+}
+.hero h1 em{
+  font-style:italic; font-weight:600; color:var(--gold-soft);
+}
+.hero p.lede{
+  font-size:18px; line-height:1.65; max-width:46ch;
+  color:rgba(241,231,211,0.78); font-weight:300;
+}
+.hero .stats{
+  display:flex; gap:38px; margin-top:38px;
+}
+.hero .stat b{
+  display:block; font-family:var(--serif); font-size:34px; font-weight:600; color:var(--gold-soft);
+}
+.hero .stat span{
+  font-size:11px; text-transform:uppercase; letter-spacing:0.14em; color:rgba(241,231,211,0.6);
+}
+.hero-visual{
+  position:relative; display:flex; justify-content:center; align-items:center; height:520px;
+}
+.stack-card{
+  position:absolute; width:250px; border-radius:4px;
+  box-shadow:0 30px 60px -20px rgba(0,0,0,0.55);
+  overflow:hidden; border:1px solid rgba(198,161,91,0.35);
+}
+.stack-card img{display:block; width:100%; height:100%; object-fit:cover;}
+.stack-card.a{ transform:rotate(-9deg) translate(-64px,10px); z-index:1; height:400px; filter:brightness(0.75);}
+.stack-card.b{ transform:rotate(4deg) translate(58px,-24px); z-index:2; height:420px;}
+.stack-card.c{ transform:rotate(-2deg) translate(-4px, 40px); z-index:3; height:230px; width:190px;}
+.scroll-cue{
+  margin-top:56px; display:flex; align-items:center; gap:10px;
+  font-size:11px; text-transform:uppercase; letter-spacing:0.18em; color:rgba(241,231,211,0.55);
+}
+.scroll-cue .ln{width:36px; height:1px; background:var(--gold); display:inline-block;}
+
+/* ---------- intro ---------- */
+.intro{
+  background:var(--ivory); padding:80px 0 40px;
+}
+.intro .wrap{
+  display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px; align-items:start;
+}
+.intro h2{
+  font-family:var(--serif); font-style:italic; font-weight:500;
+  font-size:clamp(28px,3vw,38px); color:var(--wine); margin:12px 0 0; line-height:1.2;
+}
+.intro .body p{
+  font-size:16px; line-height:1.8; color:#3a2a24; font-weight:300; margin:0 0 16px;
+}
+.intro .body p:last-child{margin-bottom:0;}
+
+/* ---------- section shell ---------- */
+.section{padding:70px 0;}
+.section-head{
+  display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:36px; gap:24px; flex-wrap:wrap;
+}
+.section-head h3{
+  font-family:var(--serif); font-weight:500; font-style:italic;
+  font-size:clamp(30px,3.4vw,44px); margin:10px 0 0; color:var(--wine);
+}
+.section-head p{
+  max-width:40ch; font-size:14px; line-height:1.6; color:#5a4640; font-weight:300; margin:0;
+}
+.section.dark{background:var(--ink); color:var(--ivory);}
+.section.dark .section-head h3{color:var(--gold-soft);}
+.section.dark .section-head p{color:rgba(241,231,211,0.65);}
+.section.teal{background:var(--teal); color:var(--ivory);}
+.section.teal .section-head h3{color:var(--gold-soft);}
+.section.teal .section-head p{color:rgba(241,231,211,0.7);}
+
+/* ---------- emailer grid ---------- */
+.grid{
+  column-count:4; column-gap:20px;
+}
+@media(max-width:1100px){.grid{column-count:3;}}
+@media(max-width:760px){.grid{column-count:2;}}
+@media(max-width:520px){.grid{column-count:1;}}
+
+.card{
+  break-inside:avoid; margin-bottom:20px; position:relative; cursor:pointer;
+  border-radius:3px; overflow:hidden; background:#fff;
+  box-shadow:0 1px 2px rgba(0,0,0,0.06);
+  border:1px solid rgba(0,0,0,0.05);
+}
+.card img{display:block; width:100%; height:auto;}
+.card .overlay{
+  position:absolute; inset:0;
+  background:linear-gradient(180deg, transparent 55%, rgba(27,18,15,0.88) 100%);
+  opacity:0; transition:opacity .25s ease;
+  display:flex; align-items:flex-end; padding:16px;
+}
+.card:hover .overlay{opacity:1;}
+.card .overlay .meta{color:var(--ivory);}
+.card .overlay .num{
+  font-family:var(--serif); font-style:italic; color:var(--gold-soft); font-size:13px; display:block; margin-bottom:2px;
+}
+.card .overlay .ttl{font-size:14px; font-weight:500; letter-spacing:0.01em;}
+.card .overlay .tag{
+  font-size:10px; text-transform:uppercase; letter-spacing:0.14em; color:rgba(241,231,211,0.7); display:block; margin-top:3px;
+}
+
+/* ---------- social/whatsapp grid ---------- */
+.grid-social{
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:18px;
+}
+.grid-social .card{margin-bottom:0;}
+.grid-social .card img{aspect-ratio:9/16; object-fit:cover; object-position:top;}
+
+/* ---------- reels grid ---------- */
+.grid-reels{
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(220px,1fr)); gap:22px;
+}
+.reel-card{
+  position:relative; border-radius:4px; overflow:hidden; cursor:pointer;
+  border:1px solid rgba(198,161,91,0.25);
+}
+.reel-card img{display:block; width:100%; aspect-ratio:9/16; object-fit:cover;}
+.reel-card .play{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+}
+.reel-card .play span{
+  width:52px; height:52px; border-radius:50%;
+  border:1px solid rgba(241,231,211,0.6); background:rgba(27,18,15,0.35);
+  display:flex; align-items:center; justify-content:center;
+  transition:transform .2s ease, background .2s ease;
+}
+.reel-card:hover .play span{transform:scale(1.08); background:rgba(198,161,91,0.35);}
+.reel-card .r-meta{
+  position:absolute; left:0; right:0; bottom:0; padding:14px;
+  background:linear-gradient(180deg, transparent, rgba(0,0,0,0.75));
+  color:var(--ivory);
+}
+.reel-card .r-meta .num{font-family:var(--serif); font-style:italic; color:var(--gold-soft); font-size:12px;}
+.reel-card .r-meta .ttl{font-size:13px; font-weight:500; margin-top:2px;}
+.reel-card .r-meta .tag{font-size:10px; text-transform:uppercase; letter-spacing:0.12em; color:rgba(241,231,211,0.65);}
+
+/* ---------- lightbox ---------- */
+.lightbox{
+  position:fixed; inset:0; background:rgba(15,9,7,0.94); z-index:100;
+  display:none; align-items:center; justify-content:center; padding:5vh 4vw;
+}
+.lightbox.open{display:flex;}
+.lightbox img, .lightbox video{
+  max-width:100%; max-height:90vh; border-radius:4px; box-shadow:0 30px 80px rgba(0,0,0,0.6);
+}
+.lightbox .lb-close{
+  position:absolute; top:24px; right:32px; color:var(--ivory); font-size:14px;
+  text-transform:uppercase; letter-spacing:0.18em; cursor:pointer;
+  display:flex; align-items:center; gap:8px;
+}
+.lightbox .lb-caption{
+  position:absolute; bottom:28px; left:0; right:0; text-align:center;
+  color:var(--gold-soft); font-family:var(--serif); font-style:italic; font-size:18px;
+}
+.lightbox .lb-nav{
+  position:absolute; top:50%; transform:translateY(-50%);
+  color:var(--ivory); font-size:28px; cursor:pointer; padding:10px 16px; opacity:0.6;
+  transition:opacity .2s ease;
+}
+.lightbox .lb-nav:hover{opacity:1;}
+.lightbox .lb-prev{left:8px;}
+.lightbox .lb-next{right:8px;}
+
+/* ---------- footer ---------- */
+footer{
+  background:var(--wine-deep); color:var(--ivory); padding:70px 0 40px; text-align:center;
+}
+footer h4{
+  font-family:var(--serif); font-style:italic; font-weight:500; font-size:clamp(26px,3vw,36px);
+  margin:14px 0 22px; color:var(--gold-soft);
+}
+footer .foot-note{
+  font-size:12px; letter-spacing:0.08em; color:rgba(241,231,211,0.45); margin-top:50px;
+}
+
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-visual{height:360px; margin-top:20px;}
+  .intro .wrap{grid-template-columns:1fr;}
+  .nav .links{display:none;}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <div class="brand">Dressfolk — Creative Works</div>
+    <div class="links">
+      <a href="#emailers">Emailers</a>
+      <a href="#broadcasts">Broadcasts</a>
+      <a href="#films">Films</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <svg class="motif" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="98" stroke="#C6A15B" stroke-width="0.6"/>
+    <circle cx="100" cy="100" r="76" stroke="#C6A15B" stroke-width="0.6"/>
+    <path d="M100 4 L100 196 M4 100 L196 100" stroke="#C6A15B" stroke-width="0.4"/>
+    <path d="M100 24 Q124 100 100 176 Q76 100 100 24 Z" stroke="#C6A15B" stroke-width="0.6"/>
+    <path d="M24 100 Q100 76 176 100 Q100 124 24 100 Z" stroke="#C6A15B" stroke-width="0.6"/>
+  </svg>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Creative &amp; Content Portfolio</div>
+      <h1>Campaigns dressed<br><em>for every occasion.</em></h1>
+      <p class="lede">A year of festive drops, wedding-season edits, sale moments and brand films for Dressfolk — built across email, WhatsApp and short-form video.</p>
+      <div class="stats">
+        <div class="stat"><b>32</b><span>Emailers</span></div>
+        <div class="stat"><b>16</b><span>Broadcasts</span></div>
+        <div class="stat"><b>07</b><span>Films</span></div>
+      </div>
+      <div class="scroll-cue"><span class="ln"></span> Scroll to view the work</div>
+    </div>
+    <div class="hero-visual">
+      <div class="stack-card a"><img src="assets/emailers/navya-wedding-season.jpg" alt=""></div>
+      <div class="stack-card b"><img src="assets/emailers/diwali-perf-emailer.jpg" alt=""></div>
+      <div class="stack-card c"><img src="assets/social/img-5670.jpg" alt=""></div>
+    </div>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow on-light">The Brief</div>
+      <h2>Every festival, every wedding,<br>one running edit.</h2>
+    </div>
+    <div class="body">
+      <p>This portfolio brings together the campaign work built for Dressfolk, an Indian ethnic-wear label — spanning brand emailers, WhatsApp broadcasts and UGC-style films, tuned to the calendar of shaadi season, festive drops and everyday brand moments.</p>
+      <p>Each piece below is numbered like a running lookbook: the tag names the occasion it was built for, from Navratri and Diwali to wedding-guest edits and end-of-season sales.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider">
+  <div class="rule"></div>
+  <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 2 Q15 11 11 20 Q7 11 11 2 Z" stroke="currentColor" stroke-width="1"/></svg>
+  <div class="rule"></div>
+</div></div>
+
+<section class="section" id="emailers">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow on-light">Chapter One</div>
+        <h3>Brand Emailers</h3>
+      </div>
+      <p>Full-length campaign emails — festive drops, wedding-season edits and seasonal sales, laid out end to end.</p>
+    </div>
+    <div class="grid" id="grid-emailers"></div>
+  </div>
+</section>
+
+<section class="section teal" id="broadcasts">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Chapter Two</div>
+        <h3>WhatsApp Broadcasts</h3>
+      </div>
+      <p>Direct-to-inbox campaign moments, written and designed for a single glance.</p>
+    </div>
+    <div class="grid-social" id="grid-social"></div>
+  </div>
+</section>
+
+<section class="section dark" id="films">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Chapter Three</div>
+        <h3>Films &amp; UGC</h3>
+      </div>
+      <p>Short-form brand films and UGC-style edits made for reels and stories.</p>
+    </div>
+    <div class="grid-reels" id="grid-reels"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="eyebrow">Thank you for looking</div>
+  <h4>Let's dress the next moment.</h4>
+  <div class="foot-note">Dressfolk Creative Portfolio — Emailers, Broadcasts &amp; Films</div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <div class="lb-close" id="lbClose">✕ Close</div>
+  <div class="lb-nav lb-prev" id="lbPrev">‹</div>
+  <div class="lb-nav lb-next" id="lbNext">›</div>
+  <div id="lbContent"></div>
+  <div class="lb-caption" id="lbCaption"></div>
+</div>
+
+<script id="portfolio-data" type="application/json">
+{"emailers": [{"n": 1, "title": "Anniversary & Date Night Edit", "tag": "Occasion", "file": "assets/emailers/anniversary-date-night-edit.jpg"}, {"n": 2, "title": "Signature Edit", "tag": "Brand", "file": "assets/emailers/brand-email-1.jpg"}, {"n": 3, "title": "Birthday Collection", "tag": "Occasion", "file": "assets/emailers/birthday-brand-emailer.jpg"}, {"n": 4, "title": "Birthday Sale", "tag": "Sale", "file": "assets/emailers/birthday-sale-all-rest-of-the-audience.jpg"}, {"n": 5, "title": "Expensive Craft", "tag": "Brand", "file": "assets/emailers/brand-emailer-expensive-craft.jpg"}, {"n": 6, "title": "Brand Emailer", "tag": "Brand", "file": "assets/emailers/brand-emailer.jpg"}, {"n": 7, "title": "Brave Colours", "tag": "Brand", "file": "assets/emailers/brave-colours.jpg"}, {"n": 8, "title": "Jashn-e-Diwali", "tag": "Festive", "file": "assets/emailers/diwali-perf-emailer.jpg"}, {"n": 9, "title": "Edit, Vol. 01", "tag": "Brand", "file": "assets/emailers/emailer-1.jpg"}, {"n": 10, "title": "Edit, Vol. 02", "tag": "Brand", "file": "assets/emailers/emailer-2.jpg"}, {"n": 11, "title": "Edit, Vol. 03", "tag": "Brand", "file": "assets/emailers/emailer.jpg"}, {"n": 12, "title": "Fearless. Loving. Unstoppable.", "tag": "Brand", "file": "assets/emailers/fearless-loving-unstoppable.jpg"}, {"n": 13, "title": "Gifting Ready-to-Wear", "tag": "Gifting", "file": "assets/emailers/gifting-rtw-emailer.jpg"}, {"n": 14, "title": "HERSTORY", "tag": "Brand", "file": "assets/emailers/herstory.jpg"}, {"n": 15, "title": "Last 48 Hours", "tag": "Sale", "file": "assets/emailers/last-48-hours.jpg"}, {"n": 16, "title": "NAVYA \u2014 Wedding Season", "tag": "Wedding", "file": "assets/emailers/navya-wedding-season.jpg"}, {"n": 17, "title": "Navratri", "tag": "Festive", "file": "assets/emailers/navratri-2-emailer-1.jpg"}, {"n": 18, "title": "New Year Edit", "tag": "Festive", "file": "assets/emailers/new-year-emailer.jpg"}, {"n": 19, "title": "Niyota Launch", "tag": "Launch", "file": "assets/emailers/niyota-launch.jpg"}, {"n": 20, "title": "The Trousseau Edit", "tag": "Wedding", "file": "assets/emailers/perf-the-outfits-you-need-in-your-trousseau-1.jpg"}, {"n": 21, "title": "Sale", "tag": "Sale", "file": "assets/emailers/sale-emailer-1.jpg"}, {"n": 22, "title": "Summer Shaadi Season", "tag": "Wedding", "file": "assets/emailers/summer-shaadi-season.jpg"}, {"n": 23, "title": "The Easiest Outfit Decision", "tag": "Brand", "file": "assets/emailers/the-easiest-outfit-decision-you-ll-make-today.jpg"}, {"n": 24, "title": "Wait... Free Blouse Fabric", "tag": "Offer", "file": "assets/emailers/wait-free-blouse-fabric.jpg"}, {"n": 25, "title": "Wear It Again", "tag": "Sustainability", "file": "assets/emailers/wear-it-again.jpg"}, {"n": 26, "title": "Wedding Guest Edit", "tag": "Wedding", "file": "assets/emailers/wedding-guest.jpg"}, {"n": 27, "title": "Wedding Week", "tag": "Wedding", "file": "assets/emailers/wedding-week-perf-emailer-1.jpg"}, {"n": 28, "title": "Wedding Finds", "tag": "Wedding", "file": "assets/emailers/wedding-finds.jpg"}, {"n": 29, "title": "Travel-Ready Wardrobe", "tag": "Brand", "file": "assets/emailers/your-travel-ready-wardrobe.jpg"}, {"n": 30, "title": "Cottons & Linens I", "tag": "Seasonal", "file": "assets/emailers/cotton-and-linen.jpg"}, {"n": 31, "title": "Cottons & Linens II", "tag": "Seasonal", "file": "assets/emailers/cottons-and-linens.jpg"}, {"n": 32, "title": "Tissue Takeover", "tag": "Fabric", "file": "assets/emailers/tissue-takeover.jpg"}], "social": [{"n": 1, "title": "Broadcast 01", "tag": "WhatsApp", "file": "assets/social/img-5668.jpg"}, {"n": 2, "title": "Broadcast 02", "tag": "WhatsApp", "file": "assets/social/img-5669.jpg"}, {"n": 3, "title": "Broadcast 03", "tag": "WhatsApp", "file": "assets/social/img-5670.jpg"}, {"n": 4, "title": "Broadcast 04", "tag": "WhatsApp", "file": "assets/social/img-5671.jpg"}, {"n": 5, "title": "Broadcast 05", "tag": "WhatsApp", "file": "assets/social/img-5672.jpg"}, {"n": 6, "title": "Broadcast 06", "tag": "WhatsApp", "file": "assets/social/img-5673.jpg"}, {"n": 7, "title": "Broadcast 07", "tag": "WhatsApp", "file": "assets/social/img-5674.jpg"}, {"n": 8, "title": "Broadcast 08", "tag": "WhatsApp", "file": "assets/social/img-5675.jpg"}, {"n": 9, "title": "Broadcast 09", "tag": "WhatsApp", "file": "assets/social/img-5676.jpg"}, {"n": 10, "title": "Broadcast 10", "tag": "WhatsApp", "file": "assets/social/img-5677.jpg"}, {"n": 11, "title": "Broadcast 11", "tag": "WhatsApp", "file": "assets/social/img-5678.jpg"}, {"n": 12, "title": "Broadcast 12", "tag": "WhatsApp", "file": "assets/social/img-5679.jpg"}, {"n": 13, "title": "Broadcast 13", "tag": "WhatsApp", "file": "assets/social/img-5680.jpg"}, {"n": 14, "title": "Broadcast 14", "tag": "WhatsApp", "file": "assets/social/img-5681.jpg"}, {"n": 15, "title": "Broadcast 15", "tag": "WhatsApp", "file": "assets/social/img-5682.jpg"}, {"n": 16, "title": "Broadcast 16", "tag": "WhatsApp", "file": "assets/social/img-5683.jpg"}], "reels": [{"n": 1, "title": "Save the Date", "tag": "Wedding film", "poster": "assets/posters/18th-december-save-the-date-this-journey-wouldn-t-exist-with.jpg", "video": "assets/reels/18th-december-save-the-date-this-journey-wouldn-t-exist-with.mp4"}, {"n": 2, "title": "The Hands That Weave It", "tag": "Craft story", "poster": "assets/posters/a-red-carpet-moment-may-catch-the-spotlight-but-the-real-sto.jpg", "video": "assets/reels/a-red-carpet-moment-may-catch-the-spotlight-but-the-real-sto.mp4"}, {"n": 3, "title": "Miss You? Forgot Something", "tag": "UGC", "poster": "assets/posters/miss-you-forgot-something.jpg", "video": "assets/reels/miss-you-forgot-something.mp4"}, {"n": 4, "title": "Kuch Khaayegi", "tag": "UGC", "poster": "assets/posters/no-i-love-you-s-just-kuch-khaayegi-and-a-plate-slid-across-t.jpg", "video": "assets/reels/no-i-love-you-s-just-kuch-khaayegi-and-a-plate-slid-across-t.mp4"}, {"n": 5, "title": "She Wants to Dress Desi", "tag": "Brand film", "poster": "assets/posters/she-wants-to-dress-desi-1.jpg", "video": "assets/reels/she-wants-to-dress-desi-1.mp4"}, {"n": 6, "title": "A Little Piece of Warmth", "tag": "Unboxing", "poster": "assets/posters/some-call-it-a-box-we-call-it-a-little-piece-of-warmth-we-be.jpg", "video": "assets/reels/some-call-it-a-box-we-call-it-a-little-piece-of-warmth-we-be.mp4"}, {"n": 7, "title": "Behind the Drape", "tag": "Brand film", "poster": "assets/posters/video-output-b25026a6-93d3-4c98-9744-2f18daefae22-1.jpg", "video": "assets/reels/video-output-b25026a6-93d3-4c98-9744-2f18daefae22-1.mp4"}]}
+
+</script>
+<script src="script.js"></script>
+</body>
+</html>
